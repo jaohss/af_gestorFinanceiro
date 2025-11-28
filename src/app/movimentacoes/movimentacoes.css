@@ -1,0 +1,156 @@
+/* ===== Layout geral ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* ===== Seções ===== */
+section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ===== Formulário ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+input, select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button[type="submit"] {
+    margin-top: 10px;
+}
+
+/* ===== Botões ===== */
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    transition: 0.2s;
+}
+
+button:disabled {
+    background: #9f9f9f;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    background-color: #005fcc;
+}
+
+/* ===== Lista de movimentações ===== */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #fafafa;
+    border-bottom: 1px solid #ddd;
+    border-radius: 6px;
+    align-items: center;
+}
+
+li button {
+    background: #ff4d4d;
+}
+
+li button:hover {
+    background: #d93636;
+}
+
+.mov-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.mov-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.mov-item.entrada .tipo {
+    color: green;
+}
+
+.mov-item.saida .tipo {
+    color: red;
+}
+
+.mov-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 17px;
+    align-items: center;
+}
+
+.mov-info span {
+    display: inline-block;
+}
+
+.valor {
+    font-weight: bold;
+}
+
+.btn-excluir {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-excluir:hover {
+    background: #e33a3a;
+}
+
+/* Cores das movimentações
+   (Entrada → verde, Saída → vermelha)
+   -> A cor do texto já é aplicada pelo Angular.
+*/

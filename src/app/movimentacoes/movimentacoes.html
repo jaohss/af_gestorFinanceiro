@@ -1,0 +1,66 @@
+<h1>Gestor Financeiro Pessoal</h1>
+<section>
+    <h2>Nova movimentação</h2>
+    <form (ngSubmit)="criar()">
+        <div>
+            <label>Tipo</label>
+            <select [(ngModel)]="tipo" name="tipo" required>
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Categoria (Ex: Renda fixa, lazer, esportes, alimentação etc.)</label>
+            <input [(ngModel)]="categoria" name="categoria" required>
+        </div>
+
+        <div>
+            <label>Descrição</label>
+            <input [(ngModel)]="descricao" name="descricao" required>
+        </div>
+
+        <div>
+            <label>Valor</label>
+            <input type="number" [(ngModel)]="valor" name="valor" required>
+        </div>
+
+        <div>
+            <label>Data</label>
+            <input type="date" [(ngModel)]="date" name="date">
+        </div>
+
+        <button type="submit" [disabled]="salvando">Salvar</button>
+    </form>
+    @if (erro){ <p style="color:red">{{ erro }}</p>}
+</section>
+
+<section>
+    <h2>Movimentações</h2>
+    <p><strong>Saldo atual: </strong> R$ {{saldoTotal()}}</p>
+
+    <button (click)="carregar()" [disabled]="carregando"> Recarregar </button>
+    @if (carregando){
+        <p>Carregando...</p>
+    } @else {
+        @if(movimentacoes.length ===0){
+            <p>Nenhuma movimentação.</p>
+        } @else{
+            <ul class="mov-list">
+                @for(a of movimentacoes; track a._id){
+                <li class="mov-item" [class.entrada]="a.tipo === 'entrada'" [class.saida]="a.tipo === 'saida'">
+                    <div class="mov-info">
+                        <span class="tipo">{{a.tipo.toUpperCase()}}</span>
+                        <span class="categoria">{{a.categoria}}</span>
+                        <span class="descricao">{{a.descricao}}</span>
+                        <span class="valor">R$ {{a.valor}}</span>
+                        <span class="data">({{a.date | date}})</span>
+                    </div>
+                    <button class="btn-excluir" (click)="excluir(a._id)">Excluir</button>
+                </li>
+                }
+            </ul>
+        }
+    }
+</section>
+
