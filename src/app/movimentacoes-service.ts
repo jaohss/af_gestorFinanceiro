@@ -33,11 +33,7 @@ export class MovimentacoesService {
     }
   
     atualizar(id: string, movimentacoes: Partial<Movimentacao>): Observable<Movimentacao>{
-      return this.http.patch<Movimentacao>(`${this.base}/${id}`, movimentacoes);
-    }
-
-    editar(movimentacoes:Movimentacoes){
-      return this.http.put<Movimentacao>(this.base, movimentacoes);
+      return this.http.put<Movimentacao>(`${this.base}/${id}`, movimentacoes);
     }
   
     excluir(id: string){

@@ -30,24 +30,33 @@
             <input type="date" [(ngModel)]="date" name="date">
         </div>
 
-        <button type="submit" [disabled]="salvando">Salvar</button>
+        <button type="submit" [disabled]="salvando"> {{ edicao ? 'Atualizar' : 'Salvar' }} </button>
     </form>
     @if (erro){ <p style="color:red">{{ erro }}</p>}
 </section>
 
 <section>
     <h2>Movimentações</h2>
+
+    <div class="filtros">
+        <input type="text"  [(ngModel)]="filtro" placeholder="Filtrar por categoria" >
+    </div>
+
     <p><strong>Saldo atual: </strong> R$ {{saldoTotal()}}</p>
 
     <button (click)="carregar()" [disabled]="carregando"> Recarregar </button>
     @if (carregando){
         <p>Carregando...</p>
     } @else {
+        
         @if(movimentacoes.length ===0){
             <p>Nenhuma movimentação.</p>
         } @else{
+            
+            
+
             <ul class="mov-list">
-                @for(a of movimentacoes; track a._id){
+                @for(a of filtraCategoria; track a._id){
                 <li class="mov-item" [class.entrada]="a.tipo === 'entrada'" [class.saida]="a.tipo === 'saida'">
                     <div class="mov-info">
                         <span class="tipo">{{a.tipo.toUpperCase()}}</span>
@@ -56,6 +65,7 @@
                         <span class="valor">R$ {{a.valor}}</span>
                         <span class="data">({{a.date | date}})</span>
                     </div>
+                    <button class="btn-editar" (click)="editar(a)">Editar</button>
                     <button class="btn-excluir" (click)="excluir(a._id)">Excluir</button>
                 </li>
                 }

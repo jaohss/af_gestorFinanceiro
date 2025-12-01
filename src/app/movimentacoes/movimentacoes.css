@@ -149,6 +149,12 @@ li button:hover {
 .btn-excluir:hover {
     background: #e33a3a;
 }
+.filtros{
+    margin-top: 20px;
+    display: flex;
+    /* flex-direction: column; */
+    gap: 6px;
+}
 
 /* Cores das movimentações
    (Entrada → verde, Saída → vermelha)

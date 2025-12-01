@@ -45,10 +45,7 @@ app.get('/movimentacoes', async (req, res) => {
     res.json(movimentacoes);
 })
 
-//Inicia servidor
-app.listen(process.env.PORT, () =>
-    console.log(`Servidor rodando em http://localhost:${process.env.PORT}`)
-);
+
 
 //crud
 
@@ -95,4 +92,10 @@ app.get('/movimentacoes/:id', async(req,res) => {
     }catch (err){
         res.status(500).json({error:err.message});
     }
+
+//Inicia servidor
+app.listen(process.env.PORT, () =>
+    console.log(`Servidor rodando em http://localhost:${process.env.PORT}`)
+);
+
 });
